@@ -2,6 +2,10 @@
 
 **Kapil Kumar · AI/ML internship project**
 
+**[Watch the 3-minute demo](https://raw.githubusercontent.com/Thegreatkk04/stark-voice-agent/main/docs/demo.mp4)** · [English captions](docs/demo.srt) · [Flow diagram](docs/flow.pdf)
+
+The video replays a recorded run with synthetic English narration. Jump to 0:30 for extraction, 1:00 for scheduling, 1:30 for FAQ and handoffs, 2:00 for the PostgreSQL query and schema, 2:15 for MongoDB and 2:30 for local traces and test results.
+
 A text simulator for tomorrow’s repair calls. Start with ten booked visits, three technicians and four waiting customers. Confirm a visit in Hindi or English, move it to an open slot, or cancel and see which waiting customer gets the opening. All people and prices are fictional. The software makes no calls to real phone numbers.
 
 [Eight test results](evidence/results.md) · [Call records](evidence/simulation.json) · [Database results](evidence/database.json) · [Integration design, one page](docs/integration.pdf) · [Training examples](data/training.jsonl)
@@ -62,9 +66,9 @@ Stop a running web server with Ctrl+C before launching another one. To stop the 
 
 [PostgreSQL schema](db/schema.sql) · [Tomorrow by technician](db/tomorrow.sql) · [MongoDB handoff query](db/handoffs.js)
 
-PostgreSQL holds customers, technicians, visits, slots, the ordered waitlist, call responses and active assignments. A revision check prevents stale writes. A unique constraint on session, technician, date and slot rejects collisions. One visit can hold only one slot. Cancelled visits remain in history. The demo rewrites each small session’s schedule and waiting rows in one transaction. A larger system should update the affected rows only.
+PostgreSQL holds customers, technicians, visits, slots, the ordered waitlist, call responses and active assignments. Foreign keys keep each visit tied to a known customer. A transaction records the response, releases the slot and promotes the next waiting customer together. A revision check prevents stale writes. A unique constraint on session, technician, date and slot rejects collisions. One visit can hold only one slot. Cancelled visits remain in history. The demo rewrites each small session’s schedule and waiting rows in one transaction. A larger system should update the affected rows only.
 
-MongoDB stores variable transcripts, optional fields, one-line decisions and human tickets. SQL retains the event document as an outbox until it is mirrored. Upserting the same session and event IDs makes replay safe. The next commit or report retries any pending mirror. The [recorded report](evidence/database.json) contains the actual SQL results, a saved MongoDB document and the handoff query results. To inspect your own session, use the ID printed by the CLI.
+MongoDB keeps a whole conversation in one document. A missed call can have an empty transcript while an urgent case can include extracted fields, a one-line reason and a nested ticket. Reviewers can fetch a complete case without joining several tables. SQL retains the event document as an outbox until it is mirrored. Upserting the same session and event IDs makes replay safe. The next commit or report retries any pending mirror. The [recorded report](evidence/database.json) contains the actual SQL results, a saved MongoDB document and the handoff query results. To inspect your own session, use the ID printed by the CLI.
 
 ```python
 from storage import Database

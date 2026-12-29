@@ -1,0 +1,200 @@
+1
+00:00:00,420 --> 00:00:05,115
+This is Kapil Kumar's Starkpy voice
+agent. This replay follows a real
+
+2
+00:00:05,115 --> 00:00:09,340
+run with fictional customers. Ten
+repair visits are booked for
+
+3
+00:00:09,340 --> 00:00:13,766
+tomorrow, three technicians are
+available, and four customers are
+
+4
+00:00:13,766 --> 00:00:14,370
+waiting.
+
+5
+00:00:15,420 --> 00:00:20,361
+The simulator replaces phone audio
+with text. Press one to confirm,
+
+6
+00:00:20,361 --> 00:00:24,938
+two to cancel, or three to reschedule.
+The graph records every
+
+7
+00:00:24,938 --> 00:00:29,370
+attempt, including an invalid key and
+a call with no answer.
+
+8
+00:00:30,420 --> 00:00:34,875
+Rahul confirms his fridge visit. The
+detail agent asks what went
+
+9
+00:00:34,875 --> 00:00:39,330
+wrong, where the technician should
+look, and which time works. A
+
+10
+00:00:39,330 --> 00:00:43,922
+local language model extracts
+structured fields through LangChain.
+
+11
+00:00:45,420 --> 00:00:49,685
+The time maps to slot one. The program
+checks the existing
+
+12
+00:00:49,685 --> 00:00:54,455
+reservation, and confirms it with
+Amit. The model extracts facts.
+
+13
+00:00:54,455 --> 00:00:59,370
+Only the scheduling code can assign a
+technician or change a visit.
+
+14
+00:01:00,420 --> 00:01:05,104
+Ravi cancels his noon appointment.
+Isha is first in line for that
+
+15
+00:01:05,104 --> 00:01:09,361
+window. The decision agent assigns her
+the opening, pending
+
+16
+00:01:09,361 --> 00:01:14,187
+confirmation. Other waiting customers
+keep their relative position.
+
+17
+00:01:15,420 --> 00:01:20,650
+Aman asks for four to six. Rohit is
+free, so the move succeeds and a
+
+18
+00:01:20,650 --> 00:01:25,880
+matching waiting request takes the old
+slot. In a separate full-slot
+
+19
+00:01:25,880 --> 00:01:28,912
+test, the old appointment stays
+intact.
+
+20
+00:01:30,420 --> 00:01:34,744
+The inspection charge comes from a
+verified policy. It covers
+
+21
+00:01:34,744 --> 00:01:39,557
+inspection only. When a customer asks
+about total repair cost, there
+
+22
+00:01:39,557 --> 00:01:44,370
+is no supporting entry. The agent
+avoids a guess and opens a ticket.
+
+23
+00:01:45,420 --> 00:01:50,230
+A burning smell triggers the safety
+route before normal scheduling.
+
+24
+00:01:50,230 --> 00:01:55,181
+The visit goes on hold. Another
+customer asks for no more calls. That
+
+25
+00:01:55,181 --> 00:01:59,142
+cancels retries while keeping the
+existing reservation.
+
+26
+00:02:00,420 --> 00:02:04,808
+This is the actual schedule query,
+ordered by technician and time.
+
+27
+00:02:04,808 --> 00:02:09,131
+The database enforces one booking per
+technician, day and slot. A
+
+28
+00:02:09,131 --> 00:02:13,453
+concurrency test also verifies that
+two requests cannot claim the
+
+29
+00:02:13,453 --> 00:02:14,370
+last opening.
+
+30
+00:02:15,420 --> 00:02:20,070
+Each call document stores a
+transcript, the extracted fields, and
+the
+
+31
+00:02:20,070 --> 00:02:24,388
+decision reason. Filtering on the
+human handoff flag returns two
+
+32
+00:02:24,388 --> 00:02:28,772
+cases from this run. A stable event
+identifier prevents duplicate
+
+33
+00:02:28,772 --> 00:02:29,370
+records.
+
+34
+00:02:30,420 --> 00:02:34,874
+The first local trace shows successful
+extraction and confirmation.
+
+35
+00:02:34,874 --> 00:02:39,131
+For the second, a deliberately
+injected timeout stops the detail
+
+36
+00:02:39,131 --> 00:02:43,650
+node. The test verifies that the
+failed operation leaves the booking
+
+37
+00:02:43,650 --> 00:02:44,370
+untouched.
+
+38
+00:02:45,420 --> 00:02:49,581
+These are the results for all eight
+requested cases. Each ran on an
+
+39
+00:02:49,581 --> 00:02:53,680
+independent schedule. The repository
+includes a browser simulator,
+
+40
+00:02:53,680 --> 00:02:57,902
+the two database queries, test
+evidence, an integration diagram, and
+
+41
+00:02:57,902 --> 00:02:59,370
+ten bilingual examples.
