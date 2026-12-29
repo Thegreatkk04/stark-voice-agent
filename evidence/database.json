@@ -1,0 +1,260 @@
+{
+  "session_id": "8b1f017fc1eb",
+  "schedule": [
+    {
+      "technician": "Amit",
+      "slot": "10:00-12:00",
+      "visit_id": "V01",
+      "customer": "Rahul",
+      "appliance": "Fridge",
+      "status": "confirmed",
+      "dispatch": "ready"
+    },
+    {
+      "technician": "Amit",
+      "slot": "12:00-14:00",
+      "visit_id": "V11",
+      "customer": "Isha",
+      "appliance": "AC",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Amit",
+      "slot": "14:00-16:00",
+      "visit_id": "V12",
+      "customer": "Pooja",
+      "appliance": "Washing machine",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Amit",
+      "slot": "16:00-18:00",
+      "visit_id": "V04",
+      "customer": "Neha",
+      "appliance": "Fridge",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Rohit",
+      "slot": "10:00-12:00",
+      "visit_id": "V05",
+      "customer": "Priya",
+      "appliance": "AC",
+      "status": "pending_confirmation",
+      "dispatch": "hold"
+    },
+    {
+      "technician": "Rohit",
+      "slot": "12:00-14:00",
+      "visit_id": "V06",
+      "customer": "Kabir",
+      "appliance": "Fridge",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Rohit",
+      "slot": "14:00-16:00",
+      "visit_id": "V07",
+      "customer": "Meera",
+      "appliance": "Washing machine",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Rohit",
+      "slot": "16:00-18:00",
+      "visit_id": "V03",
+      "customer": "Aman",
+      "appliance": "Washing machine",
+      "status": "confirmed",
+      "dispatch": "ready"
+    },
+    {
+      "technician": "Sumit",
+      "slot": "10:00-12:00",
+      "visit_id": "V08",
+      "customer": "Arjun",
+      "appliance": "Washing machine",
+      "status": "pending_confirmation",
+      "dispatch": "pending"
+    },
+    {
+      "technician": "Sumit",
+      "slot": "12:00-14:00",
+      "visit_id": "V09",
+      "customer": "Sana",
+      "appliance": "Fridge",
+      "status": "pending_confirmation",
+      "dispatch": "hold"
+    },
+    {
+      "technician": "Sumit",
+      "slot": "14:00-16:00",
+      "visit_id": "V10",
+      "customer": "Dev",
+      "appliance": "AC",
+      "status": "confirmed",
+      "dispatch": "ready"
+    }
+  ],
+  "responses": [
+    {
+      "event_id": "evt-01",
+      "visit_id": "V01",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "confirmed",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-02",
+      "visit_id": "V02",
+      "keypad": "2",
+      "outcome": "cancel",
+      "decision": "cancelled",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-03",
+      "visit_id": "V03",
+      "keypad": "3",
+      "outcome": "reschedule",
+      "decision": "rescheduled",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-04",
+      "visit_id": "V04",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "faq_answer",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-05",
+      "visit_id": "V05",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "urgent_review",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-06",
+      "visit_id": "V06",
+      "keypad": "7",
+      "outcome": "wrong_key",
+      "decision": "repeat_menu",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-07",
+      "visit_id": "V07",
+      "keypad": "",
+      "outcome": "no_answer",
+      "decision": "retry_later",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-08",
+      "visit_id": "V08",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "do_not_call",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-09",
+      "visit_id": "V09",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "unknown_price_or_faq",
+      "mirrored": true
+    },
+    {
+      "event_id": "evt-10",
+      "visit_id": "V10",
+      "keypad": "1",
+      "outcome": "confirm",
+      "decision": "confirmed",
+      "mirrored": true
+    }
+  ],
+  "example": {
+    "_id": "8b1f017fc1eb/evt-01",
+    "at": "2026-12-29T18:49:31.453633+05:30",
+    "ack": "Thanks. Let's check the details.",
+    "key": "1",
+    "path": [
+      "calling",
+      "detail",
+      "faq",
+      "decision"
+    ],
+    "after": {
+      "issue": "Fridge not cooling",
+      "status": "confirmed",
+      "slot_id": "S1",
+      "landmark": "near Red Gate",
+      "visit_id": "V01",
+      "appliance": "Fridge",
+      "visit_date": "2026-12-30",
+      "customer_id": "C01",
+      "technician_id": "T01"
+    },
+    "event": "confirm",
+    "reply": "Visit confirmed for 10:00-12:00 with Amit.",
+    "before": {
+      "status": "pending_confirmation",
+      "slot_id": "S1",
+      "visit_id": "V01",
+      "appliance": "Fridge",
+      "visit_date": "2026-12-30",
+      "customer_id": "C01",
+      "technician_id": "T01"
+    },
+    "faq_id": null,
+    "reason": "Customer supplied all three details. Slot available.",
+    "source": "langchain/local-qwen",
+    "ticket": null,
+    "decision": "confirmed",
+    "event_id": "evt-01",
+    "visit_id": "V01",
+    "extracted": {
+      "slot": "S1",
+      "issue": "Fridge not cooling",
+      "landmark": "near Red Gate"
+    },
+    "session_id": "8b1f017fc1eb",
+    "transcript": [
+      "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks. Let's check the details.",
+      "What is the issue, landmark and preferred time?",
+      "Fridge not cooling, near Red Gate, 10 to 12",
+      "Visit confirmed for 10:00-12:00 with Amit."
+    ],
+    "human_handoff": false
+  },
+  "handoffs": [
+    {
+      "reason": "Possible appliance hazard. Pause dispatch for human review.",
+      "ticket": {
+        "priority": "urgent"
+      },
+      "event_id": "evt-05",
+      "visit_id": "V05"
+    },
+    {
+      "reason": "FAQ has no supported answer. No estimate issued.",
+      "ticket": {
+        "priority": "normal"
+      },
+      "event_id": "evt-09",
+      "visit_id": "V09"
+    }
+  ]
+}

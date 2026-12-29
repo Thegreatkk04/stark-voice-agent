@@ -1,0 +1,63 @@
+[
+  {
+    "id": "visit_fee",
+    "terms": [
+      "visit charge",
+      "visit fee",
+      "inspection",
+      "checking charge",
+      "जांच शुल्क",
+      "जाँच शुल्क",
+      "inspection fee",
+      "निरीक्षण",
+      "विजिट चार्ज"
+    ],
+    "en": "The inspection fee is INR 299. Parts and repairs are quoted separately after inspection.",
+    "hi": "जाँच शुल्क 299 रुपये है। मरम्मत और पार्ट्स की कीमत जाँच के बाद पता चलेगी।"
+  },
+  {
+    "id": "hours",
+    "terms": [
+      "service hours",
+      "opening time",
+      "what time do you open",
+      "working hours",
+      "खुलते",
+      "काम का समय",
+      "kitne baje khulte"
+    ],
+    "en": "Visits run from 10 am to 6 pm in two-hour slots.",
+    "hi": "विज़िट सुबह 10 से शाम 6 बजे तक दो घंटे के स्लॉट में होती हैं।"
+  },
+  {
+    "id": "payment",
+    "terms": [
+      "payment",
+      "pay by",
+      "upi",
+      "cash",
+      "भुगतान",
+      "नकद",
+      "पैसे कैसे"
+    ],
+    "en": "We accept cash or UPI after the visit.",
+    "hi": "विज़िट के बाद नकद या UPI से भुगतान कर सकते हैं।"
+  },
+  {
+    "id": "cleaning_fee",
+    "terms": ["ac cleaning", "cleaning fee", "एसी की सफाई", "सफाई शुल्क"],
+    "en": "Basic AC cleaning costs INR 449. Parts are excluded.",
+    "hi": "एसी की सामान्य सफाई का शुल्क 449 रुपये है। पार्ट्स अलग हैं।"
+  },
+  {
+    "id": "cancel_fee",
+    "terms": [
+      "cancellation charge",
+      "cancellation fee",
+      "cancel fee",
+      "कैंसलेशन फीस"
+    ],
+    "en": "There is no cancellation fee before the technician leaves.",
+    "hi": "टेक्नीशियन के निकलने से पहले रद्द करने का कोई शुल्क नहीं है।"
+  }
+]

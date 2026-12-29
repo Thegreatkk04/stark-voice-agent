@@ -1,0 +1,447 @@
+[
+  {
+    "case": "Wrong key",
+    "expected": "repeat_menu",
+    "passed": true,
+    "actual": {
+      "session_id": "014dcffba31b",
+      "event_id": "case-1",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:39.761820+05:30",
+      "key": "7",
+      "event": "wrong_key",
+      "ack": "Please choose 1, 2 or 3.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "7",
+        "Please choose 1, 2 or 3.",
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision"
+      ],
+      "faq_id": null,
+      "decision": "repeat_menu",
+      "reason": "Invalid key. Repeat the menu once.",
+      "human_handoff": false,
+      "ticket": null,
+      "reply": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      }
+    }
+  },
+  {
+    "case": "No answer",
+    "expected": "retry_later",
+    "passed": true,
+    "actual": {
+      "session_id": "c6e1fdf78093",
+      "event_id": "case-2",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:40.200215+05:30",
+      "key": "",
+      "event": "no_answer",
+      "ack": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "[no answer]"
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision"
+      ],
+      "faq_id": null,
+      "decision": "retry_later",
+      "reason": "No answer. Keep the booking and allow one later attempt.",
+      "human_handoff": false,
+      "ticket": null,
+      "reply": "",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      }
+    }
+  },
+  {
+    "case": "Changed intent",
+    "expected": "clarify_intent",
+    "passed": true,
+    "actual": {
+      "session_id": "d9004d561edf",
+      "event_id": "case-3",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:40.561128+05:30",
+      "key": "1",
+      "event": "confirm",
+      "ack": "Thanks. Let's check the details.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks. Let's check the details.",
+        "What is the issue, landmark and preferred time?",
+        "Actually, I will not be home",
+        "Would you like to cancel or reschedule? I will ask a person to check."
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision",
+        "human_handoff"
+      ],
+      "faq_id": null,
+      "decision": "clarify_intent",
+      "reason": "Keypad choice conflicts with the latest statement.",
+      "human_handoff": true,
+      "ticket": {
+        "visit_id": "V01",
+        "priority": "normal",
+        "reason": "Keypad choice conflicts with the latest statement.",
+        "status": "open"
+      },
+      "reply": "Would you like to cancel or reschedule? I will ask a person to check.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01",
+        "review": true
+      }
+    }
+  },
+  {
+    "case": "Vague time",
+    "expected": "clarify_time",
+    "passed": true,
+    "actual": {
+      "session_id": "203fc487dcae",
+      "event_id": "case-4",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:40.946571+05:30",
+      "key": "3",
+      "event": "reschedule",
+      "ack": "Let's find another slot.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's find another slot.",
+        "What is the issue, landmark and preferred time?",
+        "Come sometime after lunch, maybe",
+        "Which exact two-hour slot works for you? A team member will help."
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision",
+        "human_handoff"
+      ],
+      "faq_id": null,
+      "decision": "clarify_time",
+      "reason": "A vague time cannot reserve a new slot.",
+      "human_handoff": true,
+      "ticket": {
+        "visit_id": "V01",
+        "priority": "normal",
+        "reason": "A vague time cannot reserve a new slot.",
+        "status": "open"
+      },
+      "reply": "Which exact two-hour slot works for you? A team member will help.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01",
+        "review": true
+      }
+    }
+  },
+  {
+    "case": "Full slot",
+    "expected": "slot_full",
+    "passed": true,
+    "actual": {
+      "session_id": "b64a99e5bebc",
+      "event_id": "case-5",
+      "visit_id": "V04",
+      "at": "2026-12-29T18:49:43.044169+05:30",
+      "key": "3",
+      "event": "reschedule",
+      "ack": "Let's find another slot.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's find another slot.",
+        "What is the issue, landmark and preferred time?",
+        "Fridge not cooling, near Gate 2, 10 to 12",
+        "That time is full. Your existing booking is safe. Please contact support for alternatives."
+      ],
+      "extracted": {
+        "issue": "Fridge not cooling",
+        "landmark": "near Gate 2",
+        "slot": "S1"
+      },
+      "source": "langchain/local-qwen",
+      "path": [
+        "calling",
+        "detail",
+        "faq",
+        "decision"
+      ],
+      "faq_id": null,
+      "decision": "slot_full",
+      "reason": "All technicians are busy. Original booking retained.",
+      "human_handoff": false,
+      "ticket": null,
+      "reply": "That time is full. Your existing booking is safe. Please contact support for alternatives.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S4",
+        "visit_id": "V04",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C04",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S4",
+        "visit_id": "V04",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C04",
+        "technician_id": "T01"
+      }
+    }
+  },
+  {
+    "case": "Burning smell",
+    "expected": "urgent_review",
+    "passed": true,
+    "actual": {
+      "session_id": "d720a708adaa",
+      "event_id": "case-6",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:43.506526+05:30",
+      "key": "1",
+      "event": "confirm",
+      "ack": "Thanks. Let's check the details.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks. Let's check the details.",
+        "What is the issue, landmark and preferred time?",
+        "There is a burning smell from the fridge",
+        "I am escalating this urgently to a human specialist."
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision",
+        "human_handoff"
+      ],
+      "faq_id": null,
+      "decision": "urgent_review",
+      "reason": "Possible appliance hazard. Pause dispatch for human review.",
+      "human_handoff": true,
+      "ticket": {
+        "visit_id": "V01",
+        "priority": "urgent",
+        "reason": "Possible appliance hazard. Pause dispatch for human review.",
+        "status": "open"
+      },
+      "reply": "I am escalating this urgently to a human specialist.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01",
+        "review": true
+      }
+    }
+  },
+  {
+    "case": "Unknown cost",
+    "expected": "unknown_price_or_faq",
+    "passed": true,
+    "actual": {
+      "session_id": "1b6f9ccc0c1a",
+      "event_id": "case-7",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:43.921402+05:30",
+      "key": "1",
+      "event": "confirm",
+      "ack": "Thanks. Let's check the details.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks. Let's check the details.",
+        "What is the issue, landmark and preferred time?",
+        "How much will the repair cost?",
+        "I don't have a verified answer. A person will follow up."
+      ],
+      "extracted": {},
+      "source": "faq/no-match",
+      "path": [
+        "calling",
+        "faq",
+        "decision",
+        "human_handoff"
+      ],
+      "faq_id": "missing",
+      "decision": "unknown_price_or_faq",
+      "reason": "FAQ has no supported answer. No estimate issued.",
+      "human_handoff": true,
+      "ticket": {
+        "visit_id": "V01",
+        "priority": "normal",
+        "reason": "FAQ has no supported answer. No estimate issued.",
+        "status": "open"
+      },
+      "reply": "I don't have a verified answer. A person will follow up.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01",
+        "review": true
+      }
+    }
+  },
+  {
+    "case": "Opt out",
+    "expected": "do_not_call",
+    "passed": true,
+    "actual": {
+      "session_id": "45ff778dfb3d",
+      "event_id": "case-8",
+      "visit_id": "V01",
+      "at": "2026-12-29T18:49:44.331555+05:30",
+      "key": "1",
+      "event": "confirm",
+      "ack": "Thanks. Let's check the details.",
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thanks. Let's check the details.",
+        "What is the issue, landmark and preferred time?",
+        "Do not call me again",
+        "We will not call you again. Your booking has not been cancelled."
+      ],
+      "extracted": {},
+      "source": "keypad",
+      "path": [
+        "calling",
+        "decision"
+      ],
+      "faq_id": null,
+      "decision": "do_not_call",
+      "reason": "Contact suppressed. The appointment is unchanged.",
+      "human_handoff": false,
+      "ticket": null,
+      "reply": "We will not call you again. Your booking has not been cancelled.",
+      "before": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      },
+      "after": {
+        "status": "pending_confirmation",
+        "slot_id": "S1",
+        "visit_id": "V01",
+        "appliance": "Fridge",
+        "visit_date": "2026-12-30",
+        "customer_id": "C01",
+        "technician_id": "T01"
+      }
+    }
+  }
+]

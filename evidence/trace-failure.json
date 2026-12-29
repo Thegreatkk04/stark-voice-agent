@@ -1,0 +1,31 @@
+{
+  "kind": "local LangGraph execution",
+  "run_id": "5d9f5e04-d0cc-4fdc-b13f-d6406aea5bca",
+  "input": {
+    "visit_id": "V01",
+    "key": "1",
+    "text": "Fridge not cooling, near Red Gate, 10 to 12",
+    "mode": "fail"
+  },
+  "events": [
+    {
+      "node": "calling",
+      "elapsed_ms": 16,
+      "update": {
+        "event": "confirm",
+        "ack": "Thanks. Let's check the details.",
+        "path": [
+          "calling"
+        ],
+        "handoff": false,
+        "details": {},
+        "flag": "",
+        "source": "keypad"
+      }
+    }
+  ],
+  "status": "failed",
+  "failure_node": "detail",
+  "error": "Simulated detail model timeout before any booking update",
+  "note": "Deliberately injected model timeout. No database commit."
+}

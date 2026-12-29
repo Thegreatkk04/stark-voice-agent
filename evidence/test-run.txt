@@ -1,0 +1,20 @@
+test_bounded_wrong_key_and_no_answer (tests.test_calls.Calls.test_bounded_wrong_key_and_no_answer) ... ok
+test_cancel_once (tests.test_calls.Calls.test_cancel_once) ... ok
+test_confirmation_and_hindi (tests.test_calls.Calls.test_confirmation_and_hindi) ... ok
+test_failure_is_atomic (tests.test_calls.Calls.test_failure_is_atomic) ... ok
+test_follow_up_retains_fields (tests.test_calls.Calls.test_follow_up_retains_fields) ... ok
+test_known_and_unknown_price (tests.test_calls.Calls.test_known_and_unknown_price) ... ok
+test_move_and_fill_released_slot (tests.test_calls.Calls.test_move_and_fill_released_slot) ... ok
+test_no_guessing (tests.test_calls.Calls.test_no_guessing) ... ok
+test_opt_out_suppresses_all_future_calls (tests.test_calls.Calls.test_opt_out_suppresses_all_future_calls) ... ok
+test_required_cases (tests.test_calls.Calls.test_required_cases) ... ok
+test_training_jsonl (tests.test_calls.Calls.test_training_jsonl) ... ok
+test_all_calls_and_mirrors (tests.test_database.DatabaseChecks.test_all_calls_and_mirrors) ... ok
+test_database_rejects_a_collision (tests.test_database.DatabaseChecks.test_database_rejects_a_collision) ... ok
+test_overlapping_requests_for_last_slot (tests.test_database.DatabaseChecks.test_overlapping_requests_for_last_slot) ... ok
+test_parallel_webhook (tests.test_database.DatabaseChecks.test_parallel_webhook) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.864s
+
+OK

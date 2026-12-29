@@ -1,0 +1,76 @@
+{
+  "kind": "local LangGraph execution",
+  "run_id": "fe3bdf53-ca1d-4ed9-96e3-8c0228a9453f",
+  "input": {
+    "visit_id": "V01",
+    "key": "1",
+    "text": "Fridge not cooling, near Red Gate, 10 to 12",
+    "mode": "local"
+  },
+  "events": [
+    {
+      "node": "calling",
+      "elapsed_ms": 31,
+      "update": {
+        "event": "confirm",
+        "ack": "Thanks. Let's check the details.",
+        "path": [
+          "calling"
+        ],
+        "handoff": false,
+        "details": {},
+        "flag": "",
+        "source": "keypad"
+      }
+    },
+    {
+      "node": "detail",
+      "elapsed_ms": 9484,
+      "update": {
+        "details": {
+          "issue": "Fridge not cooling",
+          "landmark": "near Red Gate",
+          "slot": "S1"
+        },
+        "source": "langchain/local-qwen",
+        "path": [
+          "calling",
+          "detail"
+        ]
+      }
+    },
+    {
+      "node": "faq",
+      "elapsed_ms": 9484,
+      "update": {
+        "path": [
+          "calling",
+          "detail",
+          "faq"
+        ]
+      }
+    },
+    {
+      "node": "decision",
+      "elapsed_ms": 9484,
+      "update": {
+        "decision": "confirmed",
+        "reason": "Customer supplied all three details. Slot available.",
+        "handoff": false,
+        "details": {
+          "issue": "Fridge not cooling",
+          "landmark": "near Red Gate",
+          "slot": "S1"
+        },
+        "path": [
+          "calling",
+          "detail",
+          "faq",
+          "decision"
+        ],
+        "reply": "Visit confirmed for 10:00-12:00 with Amit."
+      }
+    }
+  ],
+  "status": "confirmed"
+}

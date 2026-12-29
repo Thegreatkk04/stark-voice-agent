@@ -1,0 +1,10 @@
+{"input":"Fridge not cooling, near Red Gate, 10 to 12","output":{"issue":"Fridge not cooling","landmark":"near Red Gate","slot":"S1"}}
+{"input":"AC is leaking, behind City Bank, 12 to 2 pm","output":{"issue":"AC is leaking","landmark":"behind City Bank","slot":"S2"}}
+{"input":"Washing machine not spinning, near Metro, 2 to 4 pm","output":{"issue":"Washing machine not spinning","landmark":"near Metro","slot":"S3"}}
+{"input":"Fridge is noisy, opposite Central Park, 16:00-18:00","output":{"issue":"Fridge is noisy","landmark":"opposite Central Park","slot":"S4"}}
+{"input":"एसी में पानी लीक है, मंदिर के पास, 2 से 4 बजे","output":{"issue":"एसी में पानी लीक है","landmark":"मंदिर के पास","slot":"S3"}}
+{"input":"फ्रिज ठंडा नहीं है, स्कूल के सामने, १० से १२","output":{"issue":"फ्रिज ठंडा नहीं है","landmark":"स्कूल के सामने","slot":"S1"}}
+{"input":"Washing machine se paani leak hai, SBI bank ke paas, 12 se 2","output":{"issue":"Washing machine se paani leak hai","landmark":"SBI bank ke paas","slot":"S2"}}
+{"input":"No cooling, near East Gate, after lunch maybe","output":{"issue":"No cooling","landmark":"near East Gate","slot":null}}
+{"input":"AC not working, 4 to 6 pm","output":{"issue":"AC not working","landmark":null,"slot":"S4"}}
+{"input":"मंदिर के पीछे","output":{"issue":null,"landmark":"मंदिर के पीछे","slot":null}}
